@@ -1,105 +1,50 @@
-<h1 align="center">Hi 👋, I'm Miguel Angel Bonilla Torres</h1>
-<h3 align="center">Full Stack Developer | FastAPI · Node.js · PostgreSQL | Automation & AI Systems</h3>
+<a href="https://mangel14.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" alt="Miguel Bonilla. Full Stack and AI Engineer. A business process goes in, a working system comes out." width="100%">
+  </picture>
+</a>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/miguel-bonilla-sys">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin" />
-  </a>
-  <a href="mailto:miguelangelboto14@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-Contact-red?style=for-the-badge&logo=gmail" />
-  </a>
-  <a href="https://portafolio-inky-rho.vercel.app">
-    <img src="https://img.shields.io/badge/Portfolio-Visit-black?style=for-the-badge&logo=vercel" />
-  </a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg">
+  <img src="assets/now-light.svg" alt="Now" width="100%">
+</picture>
 
----
+**Development Lead at [Coordenadas.co](https://coordenadas.co)** since Nov 2026: web platforms, digital products and automations, remote from Bogotá. Before that, Full Stack Developer there (Sep 2025 – Oct 2026) and Junior Backend Engineer at Sibartech (Feb 2024 – Aug 2025).
 
-## 🚀 About Me
+Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: a multi-agent phishing detector, 359 automated tests.
 
-💼 Full Stack Developer at Coordenadas.co — building production systems for real clients  
-🎓 Systems Engineering Student (9th Semester) at Universidad de San Buenaventura, Bogotá  
-🔬 Researching IDN homograph phishing detection with multi-agent LLM architecture (thesis)  
-⚙️ Specialized in backend APIs, CRM automation, and AI-powered integrations  
-🌎 Remote-first, UTC-5 — open to international opportunities
+**Open to remote Full Stack and AI Engineer roles.**
 
-I build across the full stack with a bias toward backend systems and automation. My work ranges from FastAPI microservices and Django-based SaaS platforms to n8n pipelines connecting CRMs, WordPress, and third-party APIs.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg">
+  <img src="assets/work-light.svg" alt="Work" width="100%">
+</picture>
 
----
+| Project | What it solves | Built with | State |
+|---|---|---|---|
+| **[Bikans](https://app.bikans.com)** | Payroll and tax withholding on one platform. Employee data is entered once and feeds both, with a mandatory second factor. | Django · React · PostgreSQL · Docker | In production |
+| **[IDN Homograph Phishing Detector](https://github.com/MiguelBonilla-sys/backendTesis)** | Says whether a URL or an email is phishing, why, and what to do. 359 tests. | Python · FastAPI · LlamaStack · ChromaDB | Thesis |
+| **[mangel14.dev + Content Engine](https://github.com/MiguelBonilla-sys/portafolio)** | Turns my Telegram notes into blog and LinkedIn posts. No number goes out without its source and nothing is published without my confirmation. | TypeScript · Next.js · LangGraph | Live |
+| **[ETL Dow Jones](https://github.com/MiguelBonilla-sys/ETL_PARCIAL)** | Sentiment pipeline over 4,100+ news records, schema-validated, loads to four formats. | PySpark · pytest | Public |
 
-## 🛠 Tech Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" alt="Stack" width="100%">
+</picture>
 
-### 💻 Frontend
-<p>
-<img src="https://skillicons.dev/icons?i=react,nextjs,vite,ts,js,tailwind,html,css" />
-</p>
+| | |
+|---|---|
+| Languages | `Python` `TypeScript` `JavaScript` `SQL` |
+| Backend and data | `FastAPI` `Django` `PostgreSQL` `Redis` `REST` `JWT` |
+| Frontend | `React` `Next.js` |
+| AI and automation | `LLM integration` `RAG` `LangGraph` `n8n` |
+| Delivery | `Docker` `Linux` `Coolify` `Traefik` `Vercel` `Git` |
+| Testing | `pytest` |
 
-### 🧠 Backend
-<p>
-<img src="https://skillicons.dev/icons?i=fastapi,python,django,nodejs,php" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg">
+  <img src="assets/contact-light.svg" alt="Contact" width="100%">
+</picture>
 
-### 🗄 Databases & Infrastructure
-<p>
-<img src="https://skillicons.dev/icons?i=postgres,redis,mysql,docker,linux,supabase" />
-</p>
-
-### ⚡ Automation & CRM
-[![n8n](https://img.shields.io/badge/n8n-workflow-orange?style=flat-square)](https://n8n.io)
-[![Make](https://img.shields.io/badge/Make-automation-purple?style=flat-square)](https://make.com)
-[![GoHighLevel](https://img.shields.io/badge/GoHighLevel-CRM-green?style=flat-square)](https://gohighlevel.com)
-[![HubSpot](https://img.shields.io/badge/HubSpot-CRM-orange?style=flat-square)](https://hubspot.com)
-
-### 🤖 AI & ML
-[![LlamaStack](https://img.shields.io/badge/LlamaStack-LLM-blue?style=flat-square)](https://github.com/meta-llama/llama-stack)
-[![ChromaDB](https://img.shields.io/badge/ChromaDB-VectorDB-yellow?style=flat-square)](https://www.trychroma.com)
-[![Ollama](https://img.shields.io/badge/Ollama-LocalLLM-black?style=flat-square)](https://ollama.com)
-
----
-
-## 🔥 Featured Projects
-
-| Project | Description | Stack |
-|---|---|---|
-| [IDN Phishing Detector](https://github.com/MiguelBonilla-sys/backendTesis) | Multi-agent system detecting IDN homograph phishing domains. 359 tests. | FastAPI · LlamaStack · ChromaDB · Redis · SHAP/LIME |
-| [Bikans SaaS](https://app.bikans.com) | Payroll & tax retention platform for Colombian SMEs. Live in production. | React · Django · PostgreSQL · Docker · TOTP |
-| [API Auth Gateway](https://github.com/MiguelBonilla-sys/API-Auth-Gateway) | Secure FastAPI proxy with JWT auth, bcrypt, and ownership-based access control. | FastAPI · PostgreSQL · SQLAlchemy · Railway |
-| [ETL Dow Jones](https://github.com/MiguelBonilla-sys/ETL-DowJones-Sentiment) | ETL pipeline processing 4,100+ news records with sentiment analysis. Runs in <60s. | PySpark · Plotly · pytest |
-
----
-
-## 🎯 What I Bring to a Team
-
-- 🔄 Automation-first thinking — if it's repetitive, it should be automated
-- 🔗 Strong API & CRM integration skills (n8n, Make, GoHighLevel, HubSpot)
-- 🏗 Clean architecture from day one — not as an afterthought
-- 🔐 Security awareness from ethical hacking training (Pen Testing, OSINT)
-- 🚀 Ships independently — remote contractor for 2+ years
-
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=MiguelBonilla-sys&theme=github-dark&hide_border=true" />
-</p>
-
-- 🗂 **35 repositories** — Python, TypeScript, Java
-- ⭐ **18 stars** across projects  
-- 🔥 **1,108 total contributions** since Jul 2022
-- 🔀 Contributions in FastAPI, Django, React, n8n workflows
-
----
-
-## 🌱 Current Focus
-
-- Multi-agent AI systems with explainable outputs (XAI)
-- Self-hosted infrastructure — Hetzner VPS, Coolify, Docker Compose
-- Thesis: IDN homograph phishing detection (FastAPI + LlamaStack + ChromaDB)
-- Looking for senior Backend or Full Stack roles, remote
-
----
-
-## ⚡ Fun Fact
-
-I built a phishing detector for my thesis and I still get fooled by spam subject lines.
+[**mangel14.dev**](https://mangel14.dev/en) (also in [español](https://mangel14.dev/es)) · [LinkedIn](https://www.linkedin.com/in/miguel-bonilla-sys) · [miguelangelboto09@gmail.com](mailto:miguelangelboto09@gmail.com)
