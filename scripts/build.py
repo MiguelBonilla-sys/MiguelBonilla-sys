@@ -281,6 +281,15 @@ def wrap(font, s, size, maxw):
 def featured(t):
     W, H = 1200, 488
     o = [frame(W, H, t)]
+    QS = dict(steel="#91AFCD", coral="#E8714F")
+    op = 0.30 if t["ground"] == "#FFFFFF" else 0.40
+    # lava lamp: blobs from two identities (mangel14.dev blue/cyan, QuadShip coral/steel) merge through a goo filter
+    blobs = [(120, 430, 74, t["blue"], 15, -2, -300, 40), (330, 470, 58, QS["coral"], 11, -6, -340, -30),
+             (560, 450, 88, t["accent"], 17, -9, -260, 60), (780, 480, 64, QS["steel"], 13, -4, -330, -50),
+             (950, 440, 82, QS["coral"], 16, -11, -280, 30), (1090, 470, 66, t["blue"], 12, -7, -320, -40),
+             (450, 500, 50, t["accent"], 10, -3, -360, 70), (860, 500, 54, t["blue"], 14, -12, -300, -20)]
+    lamp = "".join(f'<circle class="bl" cx="{cx}" cy="{cy}" r="{r}" fill="{c}" style="--d:{d}s;--x:{x}px;--y:{y}px;animation-delay:{dl}s"/>' for cx, cy, r, c, d, dl, y, x in blobs)
+    o.append(f'<g clip-path="url(#cp)" opacity="{op}"><g filter="url(#goo)">{lamp}</g></g>')
     T = lambda font, s_, sz, x, y, sp=0: text(font, s_, sz, x, y, sp)
     # header: label + live badge
     o.append(f'<rect x="50" y="46" width="16" height="16" transform="rotate(45 58 54)" fill="{t["accent"]}"/>')
@@ -310,13 +319,13 @@ def featured(t):
     nodes = [(672, "YOUR CODE", t["ink2"], False), (850, "QUADSHIP", t["blue"], True), (1028, "YOUR SERVER", t["ink2"], False)]
     for x, label, col, hero_ in nodes:
         if hero_:
-            o.append(f'<rect x="{x+5}" y="175" width="120" height="68" fill="{t["accent"]}"/>')
+            o.append(f'<rect x="{x+5}" y="175" width="120" height="68" fill="{QS["coral"]}"/>')
         o.append(f'<rect x="{x}" y="170" width="120" height="68" fill="{t["ground"]}" stroke="{col}" stroke-width="{3 if hero_ else 2}"/>')
         d, w = T(MONO, label, 14, 0, 0, 1)
         o.append(f'<g transform="translate({x+60-w/2} 210)"><path d="{d}" fill="{t["ink"] if hero_ else t["ink2"]}"/></g>')
     # the four-square mark above QuadShip: one square lit
     for i, (dx, dy) in enumerate([(0, 0), (11, 0), (0, 11), (11, 11)]):
-        o.append(f'<rect class="{"q" if i == 3 else ""}" x="{898+dx}" y="{180+dy}" width="8" height="8" fill="{t["accent"] if i == 3 else t["blue"]}"/>')
+        o.append(f'<rect class="{"q" if i == 3 else ""}" x="{898+dx}" y="{180+dy}" width="8" height="8" fill="{QS["coral"] if i == 3 else t["blue"]}"/>')
     for x1 in (792, 970):
         o.append(f'<path d="M{x1} 204H{x1+58}" stroke="{t["ink2"]}" stroke-width="2" stroke-dasharray="3 5"/>')
     o.append(f'<circle class="dot a" cx="792" cy="204" r="5" fill="{t["accent"]}"/><circle class="dot b" cx="970" cy="204" r="5" fill="{t["accent"]}"/>')
@@ -330,14 +339,19 @@ def featured(t):
     d, _ = T(MONO_REG, "SELF-HOSTED  /  ISOLATION  /  HUMAN CONTROL", 13, 672, 334, 1); o.append(f'<path d="{d}" fill="{t["ink"]}"/>')
     d, _ = T(MONO_REG, "CONCEPT MODEL. NOT A LIVE DEPLOYMENT YET.", 13, 672, 372, 1); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
     o.append('</g>')
-    css = (".live{animation:pulse 1.4s ease-in-out infinite}.q{animation:pulse 1.4s ease-in-out infinite}"
+    css = (".bl{transform-box:fill-box;transform-origin:center;animation:rise var(--d) ease-in-out infinite}"
+           "@keyframes rise{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(var(--x),var(--y)) scale(1.2)}}"
+           ".live{animation:pulse 1.4s ease-in-out infinite}.q{animation:pulse 1.4s ease-in-out infinite}"
            ".dot{opacity:0;animation:run 1.8s linear infinite}.b{animation-delay:.9s}"
            "@keyframes pulse{50%{opacity:.25}}"
            "@keyframes run{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(58px);opacity:0}}"
-           "@media (prefers-reduced-motion:reduce){.live,.q{animation:none}.dot{animation:none;opacity:1}}")
+           "@media (prefers-reduced-motion:reduce){.live,.q,.bl{animation:none}.dot{animation:none;opacity:1}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
             f'aria-label="QuadShip, main project, in development (pre-alpha). Self-hosted platform written in Rust: your code goes through QuadShip to your own server, with isolation and human control. Visit quadship.app.">'
-            f'<title>QuadShip</title><style>{css}</style>{"".join(o)}</svg>')
+            f'<title>QuadShip</title><style>{css}</style>'
+            f'<defs><clipPath id="cp"><rect x="5" y="5" width="{W-30}" height="{H-30}"/></clipPath>'
+            f'<filter id="goo" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b"/>'
+            f'<feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></defs>{"".join(o)}</svg>')
 
 def card(i, proj, t):
     slug, title, state, desc, stack = proj
