@@ -279,7 +279,7 @@ def wrap(font, s, size, maxw):
 
 
 def featured(t):
-    W, H = 1200, 488
+    W, H = 1200, 512
     o = [frame(W, H, t)]
     QS = dict(steel="#91AFCD", coral="#E8714F")
     op = 0.30 if t["ground"] == "#FFFFFF" else 0.40
@@ -302,20 +302,20 @@ def featured(t):
     # title, tagline, description
     d, _ = T(DISPLAY, "QUADSHIP", 150, 46, 206, -1); o.append(f'<path d="{d}" fill="{t["blue"]}"/>')
     for k, ln in enumerate(("YOUR APP, ONLINE.", "THE CONTROL, IN YOUR HANDS.")):
-        d, _ = T(DISPLAY, ln, 36, 50, 252 + k * 40, 1); o.append(f'<path d="{d}" fill="{t["ink"] if k == 0 else t["blue"]}"/>')
+        d, _ = T(DISPLAY, ln, 36, 50, 270 + k * 40, 1); o.append(f'<path d="{d}" fill="{t["ink"] if k == 0 else t["blue"]}"/>')
     for k, line in enumerate(wrap(MONO_REG, "Self-hosted platform written in Rust. It publishes your web app, bookings or team tool on your own servers, with isolation and human control.", 18, 560)):
-        d, _ = T(MONO_REG, line, 18, 50, 336 + k * 26); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
+        d, _ = T(MONO_REG, line, 18, 50, 356 + k * 26); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
     # CTA
     cd, cw = T(MONO, "QUADSHIP.APP", 20, 0, 0, 2)
     bw2 = cw + 92
-    o.append(f'<rect x="55" y="402" width="{bw2}" height="48" fill="{t["accent"]}"/>'
-             f'<rect x="50" y="397" width="{bw2}" height="48" fill="{t["ink"]}"/>'
-             f'<g transform="translate(72 429)"><path d="{cd}" fill="{t["ground"]}"/></g>'
-             f'<path d="M{50+bw2-48} 421H{50+bw2-22}M{50+bw2-31} 412L{50+bw2-22} 421L{50+bw2-31} 430" fill="none" stroke="{t["ground"]}" stroke-width="3" stroke-linecap="square"/>')
+    o.append(f'<rect x="55" y="434" width="{bw2}" height="48" fill="{t["accent"]}"/>'
+             f'<rect x="50" y="429" width="{bw2}" height="48" fill="{t["ink"]}"/>'
+             f'<g transform="translate(72 461)"><path d="{cd}" fill="{t["ground"]}"/></g>'
+             f'<path d="M{50+bw2-48} 453H{50+bw2-22}M{50+bw2-31} 444L{50+bw2-22} 453L{50+bw2-31} 462" fill="none" stroke="{t["ground"]}" stroke-width="3" stroke-linecap="square"/>')
     # right panel: concept diagram
-    o.append(f'<rect x="650" y="100" width="500" height="340" fill="none" stroke="{t["hair"]}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    o.append(f'<rect x="650" y="100" width="500" height="366" fill="none" stroke="{t["hair"]}" stroke-width="1.5" stroke-dasharray="6 6"/>')
     d, _ = T(MONO_REG, "HOW IT WORKS", 13, 672, 128, 2); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
-    o.append('<g transform="translate(0 34)">')
+    o.append('<g transform="translate(0 50)">')
     nodes = [(672, "YOUR CODE", t["ink2"], False), (850, "QUADSHIP", t["blue"], True), (1028, "YOUR SERVER", t["ink2"], False)]
     for x, label, col, hero_ in nodes:
         if hero_:
@@ -355,7 +355,7 @@ def featured(t):
 
 def card(i, proj, t):
     slug, title, state, desc, stack = proj
-    W, H = 1200, 256
+    W, H = 1200, 270
     out = [frame(W, H, t)]
     num, _ = text(DISPLAY, f"{i+1:02d}", 70, 44, 94, 0)
     out.append(f'<path d="{num}" fill="{t["blue"]}"/>')
