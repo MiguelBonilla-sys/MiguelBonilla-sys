@@ -19,7 +19,7 @@ MONO_REG = load("jb.ttf", {"wght": 400})
 
 THEMES = {
     "dark": dict(ground="#0A0B10", ink="#EDEFF5", ink2="#9AA3B5", hair="#2A2E3A", blue="#3D7BFF", accent="#2EE6FF", shadow="#2EE6FF"),
-    "light": dict(ground="#E9EAEC", ink="#0B0C10", ink2="#454B57", hair="#C4C7CE", blue="#1D4FBF", accent="#22C3E6", shadow="#0B0C10"),
+    "light": dict(ground="#FFFFFF", ink="#0B0C10", ink2="#4A505C", hair="#D3D7DE", blue="#1D4FBF", accent="#0891B2", shadow="#0B0C10"),
 }
 
 def text(font, s, size, x, y, spacing=0.0):
@@ -251,6 +251,142 @@ def social(name, label_txt, icon, t):
             f'<rect x="3" y="3" width="{W-14}" height="{H-14}" fill="{t["ground"]}" stroke="{t["ink"]}" stroke-width="2"/>'
             f'{ic}<path d="{d}" fill="{t["ink"]}"/></svg>')
 
+
+PROJECTS = [
+    ("bikans", "Bikans", "IN PRODUCTION", "Payroll and tax withholding on one platform. Employee data is entered once and feeds both, with a mandatory second factor.", ["Django", "React", "PostgreSQL", "Docker"]),
+    ("idn-phishing-detector", "IDN Homograph Phishing Detector", "THESIS", "Says whether a URL or an email is phishing, why, and what to do. 359 automated tests.", ["Python", "FastAPI", "LlamaStack", "ChromaDB"]),
+    ("portafolio-content-engine", "mangel14.dev + Content Engine", "LIVE", "Turns my Telegram notes into blog and LinkedIn posts. No number goes out without its source and nothing is published without my confirmation.", ["TypeScript", "Next.js", "LangGraph"]),
+    ("etl-parcial", "ETL Dow Jones", "PUBLIC", "Sentiment pipeline over 4,100+ news records, schema-validated, loads to four formats.", ["PySpark", "pytest"]),
+]
+STACK = [
+    ("LANGUAGES", ["Python", "TypeScript", "JavaScript", "SQL"]),
+    ("BACKEND AND DATA", ["FastAPI", "Django", "PostgreSQL", "Redis", "REST", "JWT"]),
+    ("FRONTEND", ["React", "Next.js"]),
+    ("AI AND AUTOMATION", ["LLM integration", "RAG", "LangGraph", "n8n"]),
+    ("DELIVERY", ["Docker", "Linux", "Coolify", "Traefik", "Vercel", "Git"]),
+    ("TESTING", ["pytest"]),
+]
+
+def wrap(font, s, size, maxw):
+    lines, cur = [], ""
+    for w in s.split():
+        t = (cur + " " + w).strip()
+        if text(font, t, size, 0, 0)[1] <= maxw:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    return lines + [cur]
+
+
+def featured(t):
+    W, H = 1200, 488
+    o = [frame(W, H, t)]
+    T = lambda font, s_, sz, x, y, sp=0: text(font, s_, sz, x, y, sp)
+    # header: label + live badge
+    o.append(f'<rect x="50" y="46" width="16" height="16" transform="rotate(45 58 54)" fill="{t["accent"]}"/>')
+    d, _ = T(MONO, "MAIN PROJECT", 17, 82, 60, 2); o.append(f'<path d="{d}" fill="{t["accent"]}"/>')
+    bd, bw = T(MONO, "IN DEVELOPMENT / PRE-ALPHA", 14, 0, 0, 1)
+    bx = 1146 - bw - 44
+    o.append(f'<rect x="{bx}" y="38" width="{bw+44}" height="32" fill="none" stroke="{t["accent"]}" stroke-width="2"/>')
+    o.append(f'<circle class="live" cx="{bx+19}" cy="54" r="5" fill="{t["accent"]}"/>')
+    o.append(f'<g transform="translate({bx+34} 59)"><path d="{bd}" fill="{t["accent"]}"/></g>')
+    # title, tagline, description
+    d, _ = T(DISPLAY, "QUADSHIP", 150, 46, 206, -1); o.append(f'<path d="{d}" fill="{t["blue"]}"/>')
+    for k, ln in enumerate(("YOUR APP, ONLINE.", "THE CONTROL, IN YOUR HANDS.")):
+        d, _ = T(DISPLAY, ln, 36, 50, 252 + k * 40, 1); o.append(f'<path d="{d}" fill="{t["ink"] if k == 0 else t["blue"]}"/>')
+    for k, line in enumerate(wrap(MONO_REG, "Self-hosted platform written in Rust. It publishes your web app, bookings or team tool on your own servers, with isolation and human control.", 18, 560)):
+        d, _ = T(MONO_REG, line, 18, 50, 336 + k * 26); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
+    # CTA
+    cd, cw = T(MONO, "QUADSHIP.APP", 20, 0, 0, 2)
+    bw2 = cw + 92
+    o.append(f'<rect x="55" y="402" width="{bw2}" height="48" fill="{t["accent"]}"/>'
+             f'<rect x="50" y="397" width="{bw2}" height="48" fill="{t["ink"]}"/>'
+             f'<g transform="translate(72 429)"><path d="{cd}" fill="{t["ground"]}"/></g>'
+             f'<path d="M{50+bw2-48} 421H{50+bw2-22}M{50+bw2-31} 412L{50+bw2-22} 421L{50+bw2-31} 430" fill="none" stroke="{t["ground"]}" stroke-width="3" stroke-linecap="square"/>')
+    # right panel: concept diagram
+    o.append(f'<rect x="650" y="100" width="500" height="340" fill="none" stroke="{t["hair"]}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    d, _ = T(MONO_REG, "HOW IT WORKS", 13, 672, 128, 2); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
+    o.append('<g transform="translate(0 34)">')
+    nodes = [(672, "YOUR CODE", t["ink2"], False), (850, "QUADSHIP", t["blue"], True), (1028, "YOUR SERVER", t["ink2"], False)]
+    for x, label, col, hero_ in nodes:
+        if hero_:
+            o.append(f'<rect x="{x+5}" y="175" width="120" height="68" fill="{t["accent"]}"/>')
+        o.append(f'<rect x="{x}" y="170" width="120" height="68" fill="{t["ground"]}" stroke="{col}" stroke-width="{3 if hero_ else 2}"/>')
+        d, w = T(MONO, label, 14, 0, 0, 1)
+        o.append(f'<g transform="translate({x+60-w/2} 210)"><path d="{d}" fill="{t["ink"] if hero_ else t["ink2"]}"/></g>')
+    # the four-square mark above QuadShip: one square lit
+    for i, (dx, dy) in enumerate([(0, 0), (11, 0), (0, 11), (11, 11)]):
+        o.append(f'<rect class="{"q" if i == 3 else ""}" x="{898+dx}" y="{180+dy}" width="8" height="8" fill="{t["accent"] if i == 3 else t["blue"]}"/>')
+    for x1 in (792, 970):
+        o.append(f'<path d="M{x1} 204H{x1+58}" stroke="{t["ink2"]}" stroke-width="2" stroke-dasharray="3 5"/>')
+    o.append(f'<circle class="dot a" cx="792" cy="204" r="5" fill="{t["accent"]}"/><circle class="dot b" cx="970" cy="204" r="5" fill="{t["accent"]}"/>')
+    # chips and caption
+    x = 672
+    for chip in ("CI", "HTTPS", "MCP"):
+        d, w = T(MONO, chip, 15, 0, 0, 1)
+        o.append(f'<rect x="{x}" y="268" width="{w+28}" height="34" fill="none" stroke="{t["ink"]}" stroke-width="1.5"/>')
+        o.append(f'<g transform="translate({x+14} 291)"><path d="{d}" fill="{t["ink"]}"/></g>')
+        x += w + 28 + 10
+    d, _ = T(MONO_REG, "SELF-HOSTED  /  ISOLATION  /  HUMAN CONTROL", 13, 672, 334, 1); o.append(f'<path d="{d}" fill="{t["ink"]}"/>')
+    d, _ = T(MONO_REG, "CONCEPT MODEL. NOT A LIVE DEPLOYMENT YET.", 13, 672, 372, 1); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
+    o.append('</g>')
+    css = (".live{animation:pulse 1.4s ease-in-out infinite}.q{animation:pulse 1.4s ease-in-out infinite}"
+           ".dot{opacity:0;animation:run 1.8s linear infinite}.b{animation-delay:.9s}"
+           "@keyframes pulse{50%{opacity:.25}}"
+           "@keyframes run{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(58px);opacity:0}}"
+           "@media (prefers-reduced-motion:reduce){.live,.q{animation:none}.dot{animation:none;opacity:1}}")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+            f'aria-label="QuadShip, main project, in development (pre-alpha). Self-hosted platform written in Rust: your code goes through QuadShip to your own server, with isolation and human control. Visit quadship.app.">'
+            f'<title>QuadShip</title><style>{css}</style>{"".join(o)}</svg>')
+
+def card(i, proj, t):
+    slug, title, state, desc, stack = proj
+    W, H = 1200, 256
+    out = [frame(W, H, t)]
+    num, _ = text(DISPLAY, f"{i+1:02d}", 70, 44, 94, 0)
+    out.append(f'<path d="{num}" fill="{t["blue"]}"/>')
+    ttl, _ = text(DISPLAY, title.upper(), 54, 150, 88, 1)
+    out.append(f'<path d="{ttl}" fill="{t["ink"]}"/>')
+    for k, line in enumerate(wrap(MONO_REG, desc, 18, 680)):
+        d, _ = text(MONO_REG, line, 18, 150, 132 + k * 28, 0)
+        out.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
+    # right column: stack
+    lab, _ = text(MONO_REG, "BUILT WITH", 14, 940, 116, 1)
+    out.append(f'<path d="{lab}" fill="{t["ink2"]}"/>')
+    for k, item in enumerate(stack):
+        d, _ = text(MONO, item, 18, 940, 146 + k * 24, 0)
+        out.append(f'<path d="{d}" fill="{t["ink"]}"/>')
+    # state badge + arrow button (top right)
+    bd, bw = text(MONO, state, 14, 0, 0, 1)
+    bx = 1114 - 24 - bw - 26
+    out.append(f'<rect x="{bx}" y="30" width="{bw+26}" height="32" fill="none" stroke="{t["accent"]}" stroke-width="2"/>')
+    out.append(f'<g transform="translate({bx+13} 51)"><path d="{bd}" fill="{t["accent"]}"/></g>')
+    out.append(f'<rect x="1114" y="30" width="32" height="32" fill="{t["ink"]}"/>'
+               f'<path d="M1123 46H1137M1131 39L1138 46L1131 53" fill="none" stroke="{t["ground"]}" stroke-width="2.5" stroke-linecap="square"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+            f'aria-label="{title}. {desc} Built with {", ".join(stack)}. {state.title()}.">'
+            f'<title>{title}</title>{"".join(out)}</svg>')
+
+def stack_chips(t):
+    W, row = 1200, 58
+    H = 24 + row * len(STACK) + 34
+    out = [frame(W, H, t)]
+    for r, (cat, items) in enumerate(STACK):
+        y = 24 + r * row
+        if r:
+            out.append(f'<path d="M40 {y}H{W-60}" stroke="{t["hair"]}" stroke-width="1"/>')
+        d, _ = text(MONO, cat, 15, 44, y + 36, 1)
+        out.append(f'<path d="{d}" fill="{t["blue"]}"/>')
+        x = 340
+        for it in items:
+            d, w = text(MONO_REG, it, 18, 0, 0, 0)
+            out.append(f'<rect x="{x}" y="{y+11}" width="{w+30}" height="36" fill="none" stroke="{t["ink"]}" stroke-width="1.5"/>')
+            out.append(f'<g transform="translate({x+15} {y+35})"><path d="{d}" fill="{t["ink"]}"/></g>')
+            x += w + 30 + 12
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+            f'aria-label="Stack: {"; ".join(c.title() + " - " + ", ".join(i) for c, i in STACK)}.">'
+            f'<title>Stack</title>{"".join(out)}</svg>')
+
 SECTIONS["metrics"] = ("METRICS", "LIVE FROM GITHUB")
 SOCIALS = {"github": "GITHUB", "linkedin": "LINKEDIN", "mail": "EMAIL", "web": "MANGEL14.DEV"}
 M = load_metrics()
@@ -262,6 +398,10 @@ for tn, t in THEMES.items():
         open(f"{OUT}/metrics-card-{tn}.svg", "w").write(metrics(t, M))
     for k, (label_, note) in SECTIONS.items():
         open(f"{OUT}/{k}-{tn}.svg", "w").write(rule(label_, note, t))
+    for i, pj in enumerate(PROJECTS):
+        open(f"{OUT}/project-{pj[0]}-{tn}.svg", "w").write(card(i, pj, t))
+    open(f"{OUT}/featured-quadship-{tn}.svg", "w").write(featured(t))
+    open(f"{OUT}/stack-chips-{tn}.svg", "w").write(stack_chips(t))
     for k, lab in SOCIALS.items():
         open(f"{OUT}/social-{k}-{tn}.svg", "w").write(social(k, k, lab, t) if False else social(k, lab, k, t))
 print(sorted(os.listdir(OUT)))

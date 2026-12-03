@@ -26,12 +26,17 @@ Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: 
   <img src="assets/work-light.svg" alt="Work" width="100%">
 </picture>
 
-| Project | What it solves | Built with | State |
-|---|---|---|---|
-| **[Bikans](https://app.bikans.com)** | Payroll and tax withholding on one platform. Employee data is entered once and feeds both, with a mandatory second factor. | Django · React · PostgreSQL · Docker | In production |
-| **[IDN Homograph Phishing Detector](https://github.com/MiguelBonilla-sys/backendTesis)** | Says whether a URL or an email is phishing, why, and what to do. 359 tests. | Python · FastAPI · LlamaStack · ChromaDB | Thesis |
-| **[mangel14.dev + Content Engine](https://github.com/MiguelBonilla-sys/portafolio)** | Turns my Telegram notes into blog and LinkedIn posts. No number goes out without its source and nothing is published without my confirmation. | TypeScript · Next.js · LangGraph | Live |
-| **[ETL Dow Jones](https://github.com/MiguelBonilla-sys/ETL_PARCIAL)** | Sentiment pipeline over 4,100+ news records, schema-validated, loads to four formats. | PySpark · pytest | Public |
+<a href="https://quadship.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/featured-quadship-dark.svg"><img src="assets/featured-quadship-light.svg" alt="QuadShip, main project, in development (pre-alpha). Self-hosted platform written in Rust. Visit quadship.app." width="100%"></picture></a>
+
+<a href="https://mangel14.dev/en/projects/bikans"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-bikans-dark.svg"><img src="assets/project-bikans-light.svg" alt="Bikans, in production. Payroll and tax withholding on one platform." width="100%"></picture></a>
+
+<a href="https://mangel14.dev/en/projects/idn-phishing-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-idn-phishing-detector-dark.svg"><img src="assets/project-idn-phishing-detector-light.svg" alt="IDN Homograph Phishing Detector, thesis. Says whether a URL or an email is phishing." width="100%"></picture></a>
+
+<a href="https://mangel14.dev/en/projects/portafolio-content-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-portafolio-content-engine-dark.svg"><img src="assets/project-portafolio-content-engine-light.svg" alt="mangel14.dev and Content Engine, live. Turns Telegram notes into blog and LinkedIn posts." width="100%"></picture></a>
+
+<a href="https://mangel14.dev/en/projects/etl-parcial"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-etl-parcial-dark.svg"><img src="assets/project-etl-parcial-light.svg" alt="ETL Dow Jones, public. Sentiment pipeline over 4,100+ news records." width="100%"></picture></a>
+
+[All projects on mangel14.dev](https://mangel14.dev/en/projects) · [QuadShip case study](https://mangel14.dev/en/projects/quadship)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
@@ -48,14 +53,7 @@ Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: 
   <img src="assets/stack-light.svg" alt="Stack" width="100%">
 </picture>
 
-| | |
-|---|---|
-| Languages | `Python` `TypeScript` `JavaScript` `SQL` |
-| Backend and data | `FastAPI` `Django` `PostgreSQL` `Redis` `REST` `JWT` |
-| Frontend | `React` `Next.js` |
-| AI and automation | `LLM integration` `RAG` `LangGraph` `n8n` |
-| Delivery | `Docker` `Linux` `Coolify` `Traefik` `Vercel` `Git` |
-| Testing | `pytest` |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-chips-dark.svg"><img src="assets/stack-chips-light.svg" alt="Stack: Python, TypeScript, JavaScript, SQL; FastAPI, Django, PostgreSQL, Redis, REST, JWT; React, Next.js; LLM integration, RAG, LangGraph, n8n; Docker, Linux, Coolify, Traefik, Vercel, Git; pytest." width="100%"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg">
