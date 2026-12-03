@@ -6,6 +6,11 @@
 </a>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
+  <img src="assets/terminal-light.svg" alt="Terminal card: Miguel Bonilla, Full Stack and AI Engineer, Development Lead at Coordenadas.co, remote from Bogota, open to remote roles." width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg">
   <img src="assets/now-light.svg" alt="Now" width="100%">
 </picture>
@@ -29,6 +34,16 @@ Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: 
 | **[ETL Dow Jones](https://github.com/MiguelBonilla-sys/ETL_PARCIAL)** | Sentiment pipeline over 4,100+ news records, schema-validated, loads to four formats. | PySpark · pytest | Public |
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
+  <img src="assets/metrics-light.svg" alt="Metrics" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-card-dark.svg">
+  <img src="assets/metrics-card-light.svg" alt="GitHub metrics: contributions in the last year, public repositories, followers and language mix, mostly Python." width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <img src="assets/stack-light.svg" alt="Stack" width="100%">
 </picture>
@@ -47,4 +62,11 @@ Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: 
   <img src="assets/contact-light.svg" alt="Contact" width="100%">
 </picture>
 
-[**mangel14.dev**](https://mangel14.dev/en) (also in [español](https://mangel14.dev/es)) · [LinkedIn](https://www.linkedin.com/in/miguel-bonilla-sys) · [miguelangelboto09@gmail.com](mailto:miguelangelboto09@gmail.com)
+<p>
+  <a href="https://mangel14.dev/en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-web-dark.svg"><img src="assets/social-web-light.svg" alt="mangel14.dev" height="52"></picture></a>
+  <a href="https://github.com/MiguelBonilla-sys"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-github-dark.svg"><img src="assets/social-github-light.svg" alt="GitHub" height="52"></picture></a>
+  <a href="https://www.linkedin.com/in/miguel-bonilla-sys"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-linkedin-dark.svg"><img src="assets/social-linkedin-light.svg" alt="LinkedIn" height="52"></picture></a>
+  <a href="mailto:miguelangelboto09@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-mail-dark.svg"><img src="assets/social-mail-light.svg" alt="Email" height="52"></picture></a>
+</p>
+
+Also in [español](https://mangel14.dev/es).

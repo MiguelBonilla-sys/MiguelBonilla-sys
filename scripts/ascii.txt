@@ -1,0 +1,22 @@
+                     oo
+             oooooo  ++  oooooo
+          o++        ++        ++o
+       ooo  ++ ...  ****  ... ++  ooo
+     ooo    .      **  **      .    ooo
+    oo    .       **    **       .    oo
+   oo+++.        **      **        .+++oo
+  oo   .        **        **        .   oo
+  o   .       ***          ***       .   o
+ oo   .      ***            ***      .   oo
+ oo  .      ** ###        ### **      .  oo
+ oo  .     **  #####    #####  **     .  oo
+ oo   .   **   ## ######## ##   **   .   oo
+  o   .  **    ##   ####   ##    **  .   o
+  oo   .**     ##          ##     **.   oo
+   oo+++*******##**********##*******+++oo
+    oo    .                      .    oo
+     ooo    .                  .    ooo
+       ooo  ++ ...        ... ++  ooo
+          o++        ++        ++o
+             oooooo  ++  oooooo
+                     oo
