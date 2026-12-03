@@ -284,11 +284,24 @@ def featured(t):
     QS = dict(steel="#91AFCD", coral="#E8714F")
     op = 0.30 if t["ground"] == "#FFFFFF" else 0.40
     # lava lamp: blobs from two identities (mangel14.dev blue/cyan, QuadShip coral/steel) merge through a goo filter
-    blobs = [(120, 430, 74, t["blue"], 15, -2, -300, 40), (330, 470, 58, QS["coral"], 11, -6, -340, -30),
-             (560, 450, 88, t["accent"], 17, -9, -260, 60), (780, 480, 64, QS["steel"], 13, -4, -330, -50),
-             (950, 440, 82, QS["coral"], 16, -11, -280, 30), (1090, 470, 66, t["blue"], 12, -7, -320, -40),
-             (450, 500, 50, t["accent"], 10, -3, -360, 70), (860, 500, 54, t["blue"], 14, -12, -300, -20)]
-    lamp = "".join(f'<circle class="bl" cx="{cx}" cy="{cy}" r="{r}" fill="{c}" style="--d:{d}s;--x:{x}px;--y:{y}px;animation-delay:{dl}s"/>' for cx, cy, r, c, d, dl, y, x in blobs)
+    import random
+    rng = random.Random(14)
+    base = [(120, 430, 74, t["blue"]), (330, 470, 58, QS["coral"]), (560, 450, 88, t["accent"]), (780, 480, 64, QS["steel"]),
+            (950, 440, 82, QS["coral"]), (1090, 470, 66, t["blue"]), (450, 500, 50, t["accent"]), (860, 500, 54, t["blue"]),
+            (230, 300, 46, QS["steel"]), (1000, 250, 52, t["accent"])]
+    kfs, circ = [], []
+    for i, (cx, cy, r, c) in enumerate(base):
+        # each blob wanders its own random route (alternating high and low), with its own period
+        pts = sorted(rng.sample(range(8, 92), rng.randint(5, 7)))
+        fr = ""
+        for k, pc in enumerate(pts):
+            tx = rng.uniform(70, W - 90) - cx
+            ty = (rng.uniform(70, 190) if k % 2 == 0 else rng.uniform(H - 170, H - 50)) - cy
+            fr += f"{pc}%{{transform:translate({tx:.0f}px,{ty:.0f}px) scale({rng.uniform(0.7, 1.4):.2f})}}"
+        kfs.append(f"@keyframes b{i}{{0%,100%{{transform:translate(0,0) scale(1)}}{fr}}}")
+        dur = rng.randint(30, 60)
+        circ.append(f'<circle class="bl" cx="{cx}" cy="{cy}" r="{r}" fill="{c}" style="animation:b{i} {dur}s ease-in-out infinite;animation-delay:-{rng.randint(0, dur)}s"/>')
+    lamp = "".join(circ)
     o.append(f'<g clip-path="url(#cp)" opacity="{op}"><g filter="url(#goo)">{lamp}</g></g>')
     T = lambda font, s_, sz, x, y, sp=0: text(font, s_, sz, x, y, sp)
     # header: label + live badge
@@ -339,13 +352,12 @@ def featured(t):
     d, _ = T(MONO_REG, "SELF-HOSTED  /  ISOLATION  /  HUMAN CONTROL", 13, 672, 334, 1); o.append(f'<path d="{d}" fill="{t["ink"]}"/>')
     d, _ = T(MONO_REG, "CONCEPT MODEL. NOT A LIVE DEPLOYMENT YET.", 13, 672, 372, 1); o.append(f'<path d="{d}" fill="{t["ink2"]}"/>')
     o.append('</g>')
-    css = (".bl{transform-box:fill-box;transform-origin:center;animation:rise var(--d) ease-in-out infinite}"
-           "@keyframes rise{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(var(--x),var(--y)) scale(1.2)}}"
+    css = (".bl{transform-box:fill-box;transform-origin:center}" + "".join(kfs) +
            ".live{animation:pulse 1.4s ease-in-out infinite}.q{animation:pulse 1.4s ease-in-out infinite}"
            ".dot{opacity:0;animation:run 1.8s linear infinite}.b{animation-delay:.9s}"
            "@keyframes pulse{50%{opacity:.25}}"
            "@keyframes run{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(58px);opacity:0}}"
-           "@media (prefers-reduced-motion:reduce){.live,.q,.bl{animation:none}.dot{animation:none;opacity:1}}")
+           "@media (prefers-reduced-motion:reduce){.live,.q{animation:none}.bl{animation:none!important}.dot{animation:none;opacity:1}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
             f'aria-label="QuadShip, main project, in development (pre-alpha). Self-hosted platform written in Rust: your code goes through QuadShip to your own server, with isolation and human control. Visit quadship.app.">'
             f'<title>QuadShip</title><style>{css}</style>'
