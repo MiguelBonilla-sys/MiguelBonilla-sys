@@ -64,7 +64,7 @@ Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: 
   <a href="https://mangel14.dev/en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-web-dark.svg"><img src="assets/social-web-light.svg" alt="mangel14.dev" height="52"></picture></a>
   <a href="https://github.com/MiguelBonilla-sys"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-github-dark.svg"><img src="assets/social-github-light.svg" alt="GitHub" height="52"></picture></a>
   <a href="https://www.linkedin.com/in/miguel-bonilla-sys"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-linkedin-dark.svg"><img src="assets/social-linkedin-light.svg" alt="LinkedIn" height="52"></picture></a>
-  <a href="mailto:miguelangelboto09@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-mail-dark.svg"><img src="assets/social-mail-light.svg" alt="Email" height="52"></picture></a>
+  <a href="mailto:miguel@mangel14.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-mail-dark.svg"><img src="assets/social-mail-light.svg" alt="Email" height="52"></picture></a>
 </p>
 
 Also in [español](https://mangel14.dev/es).
