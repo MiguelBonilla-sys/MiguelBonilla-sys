@@ -1,13 +1,13 @@
 <a href="https://mangel14.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" alt="Miguel Bonilla. Full Stack and AI Engineer. A business process goes in, a working system comes out." width="100%">
+    <img src="assets/hero-light.svg" alt="Miguel Bonilla. Systems Engineer and Full Stack. A business process goes in, a working system comes out." width="100%">
   </picture>
 </a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
-  <img src="assets/terminal-light.svg" alt="Terminal card: Miguel Bonilla, Full Stack and AI Engineer, Development Lead at Coordenadas.co, remote from Bogota, open to remote roles." width="100%">
+  <img src="assets/terminal-light.svg" alt="Terminal card: Miguel Bonilla, Systems Engineer and Full Stack, Development Lead at Coordenadas.co, self-hosted Fedora servers, Bogota, open to roles remote or on-site." width="100%">
 </picture>
 
 <picture>
@@ -15,11 +15,11 @@
   <img src="assets/now-light.svg" alt="Now" width="100%">
 </picture>
 
-**Development Lead at [Coordenadas.co](https://coordenadas.co)** since Nov 2026: web platforms, digital products and automations, remote from Bogotá. Before that, Full Stack Developer there (Sep 2025 – Oct 2026) and Junior Backend Engineer at Sibartech (Feb 2024 – Aug 2025).
+**Development Lead at [Coordenadas.co](https://coordenadas.co)** since Nov 2026: web platforms, digital products and automations, remote from Bogotá. I also run the self-hosted Fedora servers behind every client project (Docker, Coolify, Traefik, systemd, firewalld, SELinux). Before that, Full Stack Developer there (Sep 2025 – Oct 2026) and Junior Backend Engineer at Sibartech (Feb 2024 – Aug 2025).
 
 Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: a multi-agent phishing detector, 359 automated tests.
 
-**Open to remote Full Stack and AI Engineer roles.**
+**Available for Systems Engineer and Full Stack roles, remote or on-site.**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg">
@@ -53,7 +53,7 @@ Systems Engineering at Universidad de San Buenaventura (2021 – 2026). Thesis: 
   <img src="assets/stack-light.svg" alt="Stack" width="100%">
 </picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-chips-dark.svg"><img src="assets/stack-chips-light.svg" alt="Stack: Python, TypeScript, JavaScript, SQL; FastAPI, Django, PostgreSQL, Redis, REST, JWT; React, Next.js; LLM integration, RAG, LangGraph, n8n; Docker, Linux, Coolify, Traefik, Vercel, Git; pytest." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-chips-dark.svg"><img src="assets/stack-chips-light.svg" alt="Stack: Python, TypeScript, JavaScript, SQL; FastAPI, Django, PostgreSQL, Redis, REST, JWT; React, Next.js; LLM integration, RAG, LangGraph, n8n; Fedora Server, systemd, firewalld, SELinux, Cockpit, Bash; Docker, Coolify, Traefik, Vercel, Git; pytest." width="100%"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg">

@@ -59,11 +59,11 @@ def hero(name, t):
     W, H = 1200, 640
     line1, w1 = text(DISPLAY, "MIGUEL", 190, 64, 262, -2)
     line2, w2 = text(DISPLAY, "BONILLA", 190, 64, 436, -2)
-    role, _ = text(MONO, "FULL STACK / AI ENGINEER", 22, 68, 84, 1)
+    role, _ = text(MONO, "SYSTEMS ENGINEER / FULL STACK", 22, 68, 84, 1)
     tag1, _ = text(DISPLAY, "A BUSINESS PROCESS GOES IN.", 44, 66, 538, 1)
     tag2, _ = text(DISPLAY, "A WORKING SYSTEM COMES OUT.", 44, 66, 586, 1)
     dom, dw = text(MONO_REG, "mangel14.dev", 20, 0, 0)
-    loc, lw = text(MONO_REG, "BOGOTA / REMOTE / UTC-5", 17, 0, 0, 1)
+    loc, lw = text(MONO_REG, "BOGOTA / REMOTE OR ON-SITE / UTC-5", 17, 0, 0, 1)
     css = f"""
     .d{{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.16,1,.3,1) forwards}}
     .r1{{animation-delay:.05s}} .r2{{animation-delay:.2s}} .tk{{animation-delay:.45s;animation-duration:.5s}}
@@ -77,7 +77,7 @@ def hero(name, t):
     """
     sx, sy, ss = 790, 110, 340  # sigil box
     k = ss / 130
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Miguel Bonilla. Full Stack and AI Engineer. A business process goes in, a working system comes out.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Miguel Bonilla. Systems Engineer and Full Stack. A business process goes in, a working system comes out.">
 <title>Miguel Bonilla</title>
 <style>{css}</style>
 <rect x="22" y="22" width="{W-30}" height="{H-30}" fill="{t["shadow"]}"/>
@@ -94,7 +94,7 @@ def hero(name, t):
   <rect class="stone" x="56" y="12" width="8" height="8" transform="rotate(45 60 16)" fill="{t["accent"]}"/>
 </g>
 <g transform="translate({W-60-dw} 586)"><path d="{text(MONO_REG, "mangel14.dev", 20, 0, 0)[0]}" fill="{t["ink"]}"/></g>
-<g transform="translate({W-60-dw-lw-36} 586)"><path d="{text(MONO_REG, "BOGOTA / REMOTE / UTC-5", 17, 0, 0, 1)[0]}" fill="{t["ink2"]}"/></g>
+<g transform="translate({W-60-lw} 84)"><path d="{text(MONO_REG, "BOGOTA / REMOTE OR ON-SITE / UTC-5", 17, 0, 0, 1)[0]}" fill="{t["ink2"]}"/></g>
 </svg>'''
 
 def rule(label, note, t):
@@ -146,14 +146,14 @@ def terminal(t):
     art = "".join(f'<path d="{" ".join(v)}" fill="{classes[k]}"/>' for k, v in paths.items())
     lines = [
         ("p", "$ whoami"),
-        ("o", "miguel bonilla / full stack + ai engineer"),
+        ("o", "miguel bonilla / systems engineer + full stack"),
         ("p", "$ cat now.txt"),
         ("o", "development lead @ coordenadas.co"),
-        ("o", "remote from bogota, utc-5"),
+        ("o", "self-hosted fedora servers, bogota utc-5"),
         ("p", "$ ls stack/"),
-        ("b", "python django fastapi react next.js langgraph"),
+        ("b", "python django fastapi react next.js fedora"),
         ("p", "$ ./status --open-to"),
-        ("a", "remote full stack + ai engineer roles"),
+        ("a", "systems + full stack roles, remote or on-site"),
     ]
     col = {"p": t["accent"], "o": t["ink"], "b": t["blue"], "a": t["ink"]}
     tx, ty, step = 520, 120, 36
@@ -173,7 +173,7 @@ def terminal(t):
            "@keyframes blink{50%{opacity:0}}"
            "@media (prefers-reduced-motion:reduce){.ln,.cur{animation:none;opacity:1}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-            f'aria-label="Terminal card: miguel bonilla, full stack and AI engineer, development lead at Coordenadas.co, remote from Bogota, open to remote roles.">'
+            f'aria-label="Terminal card: miguel bonilla, systems engineer and full stack, development lead at Coordenadas.co, self-hosted Fedora servers, Bogota, open to roles remote or on-site.">'
             f'<title>whoami</title><style>{css}</style>{frame(W, H, t)}{bar}{dots}{ttl}{art}{"".join(body)}</svg>')
 
 def load_metrics():
@@ -263,7 +263,8 @@ STACK = [
     ("BACKEND AND DATA", ["FastAPI", "Django", "PostgreSQL", "Redis", "REST", "JWT"]),
     ("FRONTEND", ["React", "Next.js"]),
     ("AI AND AUTOMATION", ["LLM integration", "RAG", "LangGraph", "n8n"]),
-    ("DELIVERY", ["Docker", "Linux", "Coolify", "Traefik", "Vercel", "Git"]),
+    ("LINUX AND OPERATIONS", ["Fedora Server", "systemd", "firewalld", "SELinux", "Cockpit", "Bash"]),
+    ("DELIVERY", ["Docker", "Coolify", "Traefik", "Vercel", "Git"]),
     ("TESTING", ["pytest"]),
 ]
 
